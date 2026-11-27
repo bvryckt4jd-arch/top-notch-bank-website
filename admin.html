@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b35">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Console | Top Notch Bank</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="mark">TN</span><span>TOP NOTCH <b>BANK</b></span></a>
+    <span class="console-label">ADMIN CONSOLE · SETUP</span>
+  </header>
+  <main class="shell">
+    <section class="heading">
+      <div><p class="eyebrow">OPERATIONS</p><h1>Admin overview</h1><p class="sub">A control centre for authorised Top Notch Bank operations.</p></div>
+      <span class="status"><i></i> Partner connection pending</span>
+    </section>
+    <section class="notice" role="status">
+      <strong>Production banking is not connected yet.</strong>
+      <p>This console currently displays no live customer or company funds. Bankly (or another approved licensed partner) must approve Top Notch Technologies Limited and issue production access before real balances, transactions or withdrawals can appear here.</p>
+    </section>
+    <section class="grid" aria-label="Account and transaction summaries">
+      <article class="metric"><span>Company available balance</span><strong>Unavailable</strong><small>Awaiting verified partner balance feed</small></article>
+      <article class="metric"><span>Customer funds held by partner</span><strong>Unavailable</strong><small>Must remain separate from company funds</small></article>
+      <article class="metric"><span>Pending withdrawals</span><strong>Unavailable</strong><small>Requires live transaction integration</small></article>
+      <article class="metric"><span>Fees and earned revenue</span><strong>Unavailable</strong><small>Calculated from reconciled transactions</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">BANKING OPERATIONS</p><h2>Modules</h2></div><span class="tag">Not connected</span></div>
+      <div class="module-list">
+        <div class="module"><span class="module-icon">₦</span><div><b>Company wallet & settlement</b><p>Verified company funds, settlement balance and withdrawal eligibility.</p></div><span class="pending">Pending</span></div>
+        <div class="module"><span class="module-icon">◎</span><div><b>Customer ledger</b><p>Customer balances, deposits, transfers and withdrawals with a full audit trail.</p></div><span class="pending">Pending</span></div>
+        <div class="module"><span class="module-icon">↗</span><div><b>Transfers & payouts</b><p>Partner-confirmed payment status, reversals and reconciliation.</p></div><span class="pending">Pending</span></div>
+        <div class="module"><span class="module-icon">▤</span><div><b>Reports & statements</b><p>Exportable operational reports and daily settlement checks.</p></div><span class="pending">Pending</span></div>
+        <div class="module"><span class="module-icon">♙</span><div><b>Admin access & audit log</b><p>Server-side authentication, multi-factor authentication and role-based permissions.</p></div><span class="pending">Pending</span></div>
+      </div>
+    </section>
+    <section class="next">
+      <h2>What is required to activate live balances?</h2>
+      <ol>
+        <li>Licensed partner approval and executed agreement for the intended services.</li>
+        <li>Partner production API documentation and approved production credentials.</li>
+        <li>Secure backend integration, admin authentication and multi-factor protection.</li>
+        <li>Double-entry ledger, transaction reconciliation, audit logs and compliance sign-off.</li>
+      </ol>
+      <p class="security">Never enter API secrets, customer BVNs/NINs, passwords or OTPs into this page or send them in chat. Credentials must be stored only in protected server-side environment settings.</p>
+    </section>
+    <footer>Top Notch Technologies Limited · Internal dashboard shell · No live banking functionality</footer>
+  </main>
+</body>
+</html>
