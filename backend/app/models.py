@@ -17,14 +17,15 @@ class Merchant(Base):
     email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True, index=True)
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="pending_review", index=True)
     api_key_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    paystack_connect_account_id: Mapped[str | None] = mapped_column(String(80), nullable=True, unique=True)
+    paystack_connect_setup_link: Mapped[str | None] = mapped_column(Text, nullable=True)
+    paystack_connect_status: Mapped[str] = mapped_column(String(30), nullable=False, default="not_created")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
 class PaymentIntent(Base):
     __tablename__ = "payment_intents"
-    __table_args__ = (
-        UniqueConstraint("merchant_id", "idempotency_key", name="uq_payment_merchant_idempotency"),
-        Index("ix_payment_provider_reference", "provider_reference"),
-    )
+    __table_args__ = (UniqueConstraint("merchant_id", "idempotency_key", name="uq_payment_merchant_idempotency"),
+        Index("ix_payment_provider_reference", "provider_reference"))
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     merchant_id: Mapped[str] = mapped_column(ForeignKey("merchants.id"), nullable=False, index=True)
     idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False)
