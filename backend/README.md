@@ -1,79 +1,62 @@
 # TOP NOTCH PAY API
 
-Pre-licensing merchant-processing foundation for TOP NOTCH PAY, company applicant: Top Notch Technologies Limited. Paystack is the priority provider.
+Paystack-first pre-licensing merchant-processing foundation for Top Notch Technologies Limited.
 
-## Implemented in this repository
+## Implemented
 
-- Admin-authenticated merchant record creation and manual activation (API keys are shown once; only SHA-256 hashes are stored).
-- Merchant-authenticated payment-intent creation and retrieval.
-- Per-merchant idempotency keys and NGN integer minor-unit amounts (kobo).
-- Paystack hosted-checkout adapter and server-to-server verification primitive.
-- Signed Paystack webhook validation and durable webhook inbox with duplicate suppression.
-- Initial PostgreSQL schema and Alembic migration for merchants, payment intents, webhook inbox and append-only ledger lines.
-- Health/readiness and admin processing-status endpoints.
+- Admin-authenticated merchant records and manual KYB activation.
+- One-time merchant API key display; only SHA-256 key hashes are stored.
+- Paystack Connect adapter for sub-merchant account creation and connected-account hosted checkout.
+- Connect account linkage/status/setup URL stored per merchant.
+- Merchant-authenticated payment intents, NGN minor units (kobo), idempotency, and retrieval.
+- Signed Paystack webhook verification and durable deduplicated webhook inbox.
+- PostgreSQL schema and Alembic migrations for merchants, Connect links, intents, webhooks and ledger lines.
 
-## Critical launch boundary
+## Mandatory safety gates
 
-This is not yet a live payment processor, not a Paystack partnership, and not permission to aggregate third-party merchants. Live checkout is gated by BOTH `PAYMENT_EXECUTION_ENABLED=true` and `PAYSTACK_ADAPTER_APPROVED=true`; both remain false. The webhook endpoint also refuses events unless the Paystack adapter has been explicitly configured. Do not turn these switches on until Paystack gives written approval for the platform/aggregator use case, CBN authorisation and the permitted funds-flow/settlement model are confirmed, production credentials are issued, and independent security/compliance sign-off is complete.
-
-The current webhook endpoint only authenticates and stores events. It deliberately does not mark payments successful. A separate worker must verify each event's transaction against Paystack, apply strict amount/currency/reference/merchant matching, and only then post balanced ledger entries. This worker and reconciliation/settlement controls remain outstanding.
-
-## Endpoints
-
-- `GET /health`
-- `GET /ready`
-- `POST /admin/merchants` — requires `X-Admin-Key`; returns merchant API key once.
-- `POST /admin/merchants/{merchant_id}/activate` — requires `X-Admin-Key`; manual KYB review must happen outside this API before activation.
-- `GET /admin/processing-status` — requires `X-Admin-Key`.
-- `POST /v1/payment-intents` — requires `X-Merchant-Key` and `Idempotency-Key`; pre-approval records intent only and returns no checkout URL.
-- `GET /v1/payment-intents/{intent_id}` — requires `X-Merchant-Key`.
-- `POST /webhooks/paystack` — signed event inbox only.
-
-## Database setup
-
-Set `DATABASE_URL` in the Render service environment, then run the migration from the `backend` directory:
-
-```bash
-alembic upgrade head
-```
-
-Do not run migrations until a PostgreSQL database has been provisioned and its backup/retention plan reviewed. The API returns 503 for database-backed endpoints until `DATABASE_URL` is configured.
-
-## Render environment
-
-Keep these values as shown until approvals:
-- `APP_ENV=prelicensing`
+All three switches remain false:
 - `PAYMENT_EXECUTION_ENABLED=false`
 - `PAYSTACK_ADAPTER_APPROVED=false`
-- `PAYSTACK_SECRET_KEY=` (empty)
-- `ADMIN_API_KEY=` (generate a strong random value and store only in Render secrets)
-- `DATABASE_URL=` (not provisioned yet)
+- `PAYSTACK_CONNECT_APPROVED=false`
 
-Never paste secrets into chat or commit them to GitHub. Set secrets directly in Render.
+Connect account creation is locked until written Paystack approval. Checkout additionally requires all three gates and a linked Connect sub-merchant. A merchant's normal Paystack account must not be used to process other merchants' transactions without written approval.
 
-## Paystack partnership application
+Paystack Connect documentation describes standard and express onboarding models, differing KYC/risk responsibilities, sub-merchant account creation and connected-account checkout via the `X-Connect-Account` header. Confirm that Connect is currently offered to Top Notch in Nigeria, this use case is accepted, and the documented endpoints are available to your account before activating. Documentation access is not proof of production entitlement.
 
-Paystack's published support material explains standard Registered Business onboarding and required company records, but that standard merchant onboarding is not the same as platform/aggregator approval. Request a written commercial/compliance review for this exact model:
-- Top Notch Technologies Limited is applying for a standalone PSSP authorisation and wants to provide payment gateway/technology services to independently onboarded downstream merchants.
-- Ask whether Paystack will contract with Top Notch as a platform/PSSP, whether submerchant onboarding is supported for this use case, who is merchant of record, how settlement and refunds/disputes flow, whether split settlement is allowed, what reserves/rolling holds apply, and which licence/CBN documents Paystack requires before sandbox and production access.
-- Do not onboard downstream merchants or collect their payments under an ordinary single-merchant account without written permission.
+## API
+
+- `GET /health`, `GET /ready`
+- `POST /admin/merchants` (X-Admin-Key): create pending merchant; returns API key once.
+- `POST /admin/merchants/{id}/activate` (X-Admin-Key): only after external KYB approval.
+- `POST /admin/merchants/{id}/paystack-connect` (X-Admin-Key): locked unless adapter and Connect approval flags are true. Requires explicit split type, platform share and risk-bearer selection.
+- `POST /v1/payment-intents` (X-Merchant-Key + Idempotency-Key): pre-approval stores intent only, never creates checkout.
+- `GET /v1/payment-intents/{id}` (X-Merchant-Key).
+- `POST /webhooks/paystack`: validates signature and stores event; it does not mark a payment successful.
+- `GET /admin/processing-status` (X-Admin-Key).
+
+## Database
+
+Set Render `DATABASE_URL`, then from `backend/` run `alembic upgrade head`. Migration 0001 creates core records; 0002 adds Paystack Connect account linkage. Do not run until a persistent database, backups, retention, access controls and restore process are selected. Current Render deployment has no database attached.
+
+## Paystack partnership request
+
+Request written platform/Connect review through Paystack Contact Sales: https://paystack.com/contact. Ask specifically about Paystack Connect availability and production eligibility for a Nigeria-based PSSP applicant, sub-merchant onboarding, standard vs express model, risk-bearing, KYC delegation, platform pricing, settlement, split controls, reserves, refunds/chargebacks, webhook and reconciliation requirements, and regulatory prerequisites. The Paystack Service Partner Program is for development/design/marketing services and is not payment-platform approval.
 
 Official references:
-- Paystack API: https://paystack.com/docs/api/
-- Paystack webhooks: https://paystack.com/docs/payments/webhooks/
+- Paystack Contact: https://paystack.com/contact
 - Paystack Nigeria compliance: https://support.paystack.com/en/articles/2123970
-- Paystack business activation: https://support.paystack.com/en/articles/6543554
-- Paystack merchant terms: https://paystack.com/terms
+- Paystack Merchant Terms: https://paystack.com/terms
+- Paystack API: https://paystack.com/docs/api/
+- Paystack Connect docs currently surfaced at: https://pilot-connect.d111ulzzlm5kvf.amplifyapp.com/payments/connect/ (confirm current account eligibility and production availability directly with Paystack).
 
-## Outstanding before a credible production launch
+## Still outstanding
 
-- Paystack written platform/aggregator approval and executed agreement.
-- CBN authorisation and current legal opinion on the exact funds flow.
-- Production PostgreSQL, backups, restore tests, least-privilege access and monitoring.
-- Worker/queue for verified webhook processing, retries, reconciliation, refunds and settlement.
-- Balanced double-entry ledger posting with immutability controls and independent reconciliation.
-- Merchant KYB/UBO verification, sanctions/PEP screening, risk limits, complaints, disputes and AML/CFT operations.
-- Rate limiting, key rotation/revocation, audit trail, incident response, penetration test and privacy review.
-- Provider certification and end-to-end test evidence.
+- Written Paystack Connect/platform agreement and production eligibility.
+- CBN authorisation and legal sign-off for the exact PSSP funds flow.
+- Persistent PostgreSQL and backup/restore validation.
+- Worker for server-to-server transaction verification, webhook retries, refunds, reconciliation and settlement.
+- Balanced immutable double-entry ledger posting and independent reconciliation.
+- Merchant KYB/UBO, AML/CFT, sanctions/PEP, fraud, disputes, complaints and risk operations.
+- Security review, rate limits, key rotation/revocation, audit trail, monitoring and incident response.
 
-No card PAN or CVV is stored. Use Paystack-hosted checkout/tokenisation only.
+Never store card PAN or CVV. Use hosted checkout/tokenisation. Never treat a browser redirect or webhook receipt alone as proof of payment.
