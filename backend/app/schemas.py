@@ -8,7 +8,7 @@ class MerchantCreate(BaseModel):
 
 class ConnectAccountRequest(BaseModel):
     split_type: Literal["percentage", "flat"]
-    platform_share: int = Field(ge=0, le=100)
+    platform_share: int = Field(ge=0)
     own_risk: bool
 
 class PaymentIntentCreate(BaseModel):
