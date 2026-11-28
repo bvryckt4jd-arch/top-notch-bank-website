@@ -5,52 +5,73 @@ Brand: TOP NOTCH PAY
 Prepared: 28 November 2026  
 This is a planning checklist, not legal advice or a CBN application.
 
-## Licence category decision
+## Intended authorisation
 
-| Category | Typical scope in CBN materials | Published capital reference |
-|---|---|---:|
-| Payment Solution Service Provider (PSSP) | Payment gateway/portals, payment solution development, merchant aggregation and collections | ₦100 million |
-| Switching & Processing | Switching, card processing, transaction clearing/settlement-agent services and non-bank acquiring | ₦2 billion |
+**Payment Solution Service Provider (PSSP)** — intended scope: payment processing gateway and portals, payment solution/application development, merchant service aggregation and collections, subject to the exact CBN approval.
 
-The PSSP category is the narrower gateway model. Switching & Processing is the more extensive processor/switch model. The business model and funds flow must be mapped to the CBN's current rules before choosing a category or submitting an application.
+Do not describe TOP NOTCH PAY as a bank, MMO, switch or processor with independent clearing/settlement authority. Do not hold customer funds or operate stored-value wallets under a PSSP assumption.
 
-## Published CBN references to verify directly before filing
+## Capital and fees — distinguish PSSP from the broader PSS category
 
+The CBN's 2024 Service Charter table lists the PSSP line separately:
+- PSSP refundable capital requirement: **₦100 million**
+- PSSP non-refundable application fee: **₦200,000**
+- PSSP licensing fee: **₦3 million**
+
+The same table lists the broader **PSS** category separately at ₦250 million capital and ₦500,000 application fee / ₦5 million licensing fee. Do not confuse the umbrella PSS category with the standalone PSSP authorisation.
+
+The CBN's consolidated 2021 document describes ₦250 million shareholders' funds for the broader PSS grouping and a ₦250 million refundable escrow where an applicant applies for all three underlying licences together (PSSP ₦100m + PTSP ₦100m + Super Agent ₦50m). This is not the same as the standalone PSSP line in the CBN Service Charter.
+
+These are the latest official published fee/capital references located for this build, not a guarantee that CBN has not since revised them. Obtain written confirmation from the CBN Payments System Management/Supervision Department and Nigerian payments counsel before funding an escrow, paying fees or filing. Never rely on account details copied from old documents; verify payment instructions directly with CBN.
+
+Official references:
+- CBN 2024 Service Charter (PSSP fees/capital and service levels): https://www.cbn.gov.ng/out/2024/ccd/CBN%20Service%20Charter%20PEBEC.pdf
 - CBN Approved New Licence Categorization Requirements (consolidated 2021): https://www.cbn.gov.ng/Out/2021/CCD/Approved%20New%20Licence%20Categorization%20Requirements%20Consolidated%20-%202021.pdf
 - CBN payment service provider register: https://www.cbn.gov.ng/PaymentsSystem/PSPs.html
 - CBN Payments System Supervision: https://www.cbn.gov.ng/PaymentsSystem/
-- CBN service charter (published 2024): https://www.cbn.gov.ng/out/2024/ccd/CBN%20Service%20Charter%20PEBEC.pdf
+- CBN reforms page: https://www.cbn.gov.ng/AboutCBN/Reforms.html
 
-CBN materials describe the PSSP and Switching & Processing categories separately. The 2024 service charter lists indicative application/licensing fees and processing service levels; these figures must be reconfirmed with CBN before payment because circulars and requirements may change.
+## Eligibility and company documents
 
-## Corporate document checklist
+- CAC Certificate of Incorporation and current status report for Top Notch Technologies Limited.
+- MEMART; CBN says the objects clause(s) must be restricted to relevant permitted payment-system activities. Have Nigerian counsel review and, if needed, file a CAC amendment before applying.
+- CAC Form 2A / return of allotment of shares.
+- CAC Form 7A / particulars of directors (confirm current CAC form nomenclature with counsel).
+- Current ownership, beneficial ownership, shareholding and group/holding-company structure.
+- Directors' and key officers' fit-and-proper information, CVs, references and background checks as required.
+- Three years' audited financial statements if applicable, tax records/TIN and evidence of source of funds.
+- Evidence of shareholders' funds unimpaired by losses / prescribed capital and escrow evidence in the form CBN currently requires.
+- Detailed business plan, market analysis, products, pricing, three-year financial projections and transaction flow diagrams.
+- Corporate organogram, governance framework and key personnel responsibilities.
+- IT architecture, information-security policy, cybersecurity controls, independent audit and penetration-testing plan.
+- Enterprise risk management, operational risk, fraud prevention and transaction-monitoring policies.
+- AML/CFT/CPF programme, merchant KYB, beneficial-owner checks, sanctions/PEP screening, transaction monitoring and suspicious transaction escalation.
+- Customer protection, disclosure, complaints, dispute, chargeback, refunds and error-resolution policies.
+- NDPA privacy programme, retention schedule, data-subject rights and data-protection impact assessment.
+- Business continuity, disaster recovery, incident response, outsourcing and third-party risk policies.
+- Draft agreements with sponsor/settlement banks, acquirers, payment schemes, technical processors, merchants and other counterparties, as required.
+- PCI DSS scope determination and partner-hosted/tokenised card collection; do not store raw PAN or CVV.
 
-- Certificate of Incorporation and current CAC status report.
-- Memorandum and Articles of Association / MEMART with objects restricted to activities permitted for the selected licence.
-- Current shareholding, allotment and director particulars.
-- Board and management structure, fit-and-proper documentation and governance arrangements.
-- Tax identification and applicable tax clearance/audited financial statements.
-- Evidence of the required shareholders' funds unimpaired by losses and any required CBN escrow.
-- Detailed business plan, product descriptions, transaction flows, fee schedule and three-year financial projections.
-- Technical architecture, information-security controls, risk assessment and independent audit arrangements.
-- AML/CFT, customer due diligence, merchant KYB, sanctions screening, transaction monitoring and suspicious-activity escalation procedures.
-- Consumer protection, complaints, refunds, disputes and chargeback procedures.
-- Data protection impact assessment and NDPA compliance documentation.
-- Business continuity, disaster recovery, incident response and operational resilience plans.
-- Draft/ executed agreements with technical partners, participating banks, merchants and other relevant parties as required.
-- Required certifications and testing evidence, including PCI DSS scope where card data is handled.
+## 2026 operational requirement to plan for
 
-## 2026 operational item
+The CBN reforms page reports a 16 March 2026 directive requiring licensed PSSPs and Switching & Processing operators to integrate with the Nigeria Revenue Service Transaction Monitoring System (NRS TMS). Confirm the current scope, technical specifications, onboarding process and timeline directly with CBN/NRS during the application process.
 
-CBN's reforms page reports a 16 March 2026 directive requiring licensed PSSPs and Switching & Processing operators to integrate with the Nigeria Revenue Service Transaction Monitoring System. Confirm applicability, technical specifications and implementation timing with CBN and NRS during the application process.
+## Application pathway
 
-## Immediate company-side actions
+1. Engage Nigerian payments counsel and obtain written pre-application clarification from CBN on standalone PSSP scope, capital, escrow, fees and required documents.
+2. Confirm Top Notch Technologies Limited's CAC record, directors, beneficial ownership and MEMART objects.
+3. Prepare capital/source-of-funds evidence and audited accounts where applicable.
+4. Appoint accountable compliance, risk, information-security and operations leads.
+5. Complete the policy suite and technical/business plan.
+6. Obtain required CBN no-objection / Approval-in-Principle and follow the current CBN application sequence.
+7. Satisfy any premises inspection, system demonstration, partner agreement, independent assessment and other conditions CBN imposes.
+8. Obtain final operating licence before live regulated activities.
+9. Complete NRS TMS, reporting, scheme and partner integration obligations as applicable.
 
-1. Obtain a current CAC status report and confirm the exact legal name.
-2. Have Nigerian payments counsel review the existing MEMART and advise whether an objects amendment is required.
-3. Obtain a written CBN pre-application clarification on the correct licence category and current capital/escrow/fee requirements.
-4. Prepare audited accounts and evidence of source of funds/shareholders' funds.
-5. Appoint accountable compliance, risk, information-security and operations leads.
-6. Build the policies and evidence pack before filing.
+## Prohibited pre-licence claims/actions
 
-Do not transfer capital or application fees to an account based only on an old PDF or an unofficial website. Verify payment instructions directly with CBN.
+- Do not claim the company is CBN-licensed or that an application has been approved.
+- Do not collect or pool customer funds in a Top Notch-controlled account.
+- Do not launch merchant acquiring, payment aggregation or settlement flows until counsel confirms the activity is within the approved scope and required approvals/agreements are in force.
+- Do not display fake balances, fabricate transaction success or use manually editable admin balances.
+- Keep live payment execution disabled until the licence, provider/acquirer agreements, settlement approval, security review and operational sign-offs are complete.
