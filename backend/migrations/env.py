@@ -1,9 +1,15 @@
+import os
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 from app.database import Base
 from app import models  # noqa: F401
 
 config = context.config
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 
 def run_migrations_offline():
